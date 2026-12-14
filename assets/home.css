@@ -175,3 +175,78 @@
 .home .row .go::after{content:"";width:16px;height:16px;background:currentColor;
   -webkit-mask:no-repeat center/16px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.8'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4'/%3E%3C/svg%3E");
   mask:no-repeat center/16px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.8'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4'/%3E%3C/svg%3E")}
+
+/* ============================================================
+   可読性と質感の再設計（2026-12-09）トップページ分
+   site.css 末尾の同名ブロックと対。方針はそちらを参照。
+   ============================================================ */
+
+/* ---- ヒーロー ---- */
+.home .hero .eyebrow{font-size:12.5px;letter-spacing:.26em}
+.home .hero .lead{font-size:clamp(16px,1.3vw,18px);line-height:2.05;max-width:36em}
+.home .hero .side{font-size:11.5px}
+@media(max-width:560px){
+  .home .hero h1{font-size:clamp(34px,9vw,42px);line-height:1.2}
+  .home .hero .lead{font-size:16px;line-height:1.95}
+}
+
+/* ---- 流れるストリップ ---- */
+.home .marq li{font-size:14.5px;padding:20px 30px 20px 0}
+.home .marq li .en{font-size:12.5px}
+
+/* ---- 理念 ---- */
+.home .state .text{font-size:17px;line-height:2.05}
+.home .state .three div{font-size:16.5px}
+@media(max-width:768px){
+  .home .state .text{font-size:16px}
+  .home .state .three div{font-size:16px}
+}
+
+/* ---- 紺の帯：数字 ---- */
+.home .band .head p{font-size:16px;line-height:2;color:rgba(255,255,255,.8)}
+.home .nums b{font-size:clamp(48px,5.4vw,76px)}
+.home .nums b+span{font-size:13.5px;line-height:1.7;color:rgba(255,255,255,.8)}
+
+/* ---- 事業リスト ---- */
+.home .row{padding:40px 0}
+.home .row .n{font-size:13.5px}
+.home .row .pic .tag{font-size:11.5px;border-radius:2px;padding:6px 10px}
+.home .row .txt h3{font-size:clamp(22px,2.2vw,30px)}
+.home .row .txt .who{font-size:12.5px;margin-bottom:12px}
+.home .row .txt p{font-size:16px;line-height:2;margin-top:14px}
+.home .row .txt .meta span{font-size:12.5px;border-radius:4px;padding:5px 12px}
+.home .row .go{width:52px;height:52px}
+@media(max-width:860px){
+  .home .row{padding:32px 0}
+  .home .row .txt h3{font-size:23px}
+  .home .row .txt p{font-size:15.5px}
+}
+
+/* ---- Instagram ---- */
+.home .ig p.t{font-size:16.5px;line-height:2.05}
+.home .ig .acct b{font-size:24px}
+.home .ig .acct small{font-size:12.5px}
+.home .ig .mini b{font-size:32px}
+.home .ig .mini span{font-size:12.5px}
+.home .ig .shots img{box-shadow:0 24px 48px -28px rgba(42,35,32,.32)}
+
+/* ---- プロダクト ---- */
+.home .cards{gap:24px}
+.home .card{border-radius:6px}
+.home .card:hover{transform:none;box-shadow:0 18px 36px -24px rgba(42,35,32,.28);border-color:rgba(42,35,32,.22)}
+.home .card .b{padding:26px 28px 28px}
+.home .card .k{font-size:11.5px;letter-spacing:.22em}
+.home .card h3{font-size:19px;margin-top:10px}
+.home .card p{font-size:15px;line-height:1.95;margin-top:10px}
+
+/* ---- 名前の由来 ---- */
+.home .origin .yomi{font-size:14.5px}
+.home .origin p{font-size:17px;line-height:2.05}
+@media(max-width:768px){
+  .home .origin p{font-size:16px}
+}
+
+/* ---- CTA ---- */
+.home .cta-band::after{color:rgba(255,255,255,.06)}
+.home .cta-band p{font-size:16.5px;line-height:2.05;color:rgba(255,255,255,.9)}
+.home .cta-band .btn{height:62px;padding:0 38px}

@@ -386,3 +386,176 @@ section.tint div.band:not(.ln-notice){background:transparent}
   .hdr nav a.lang{margin-top:6px}
   .hdr nav a.cta{margin-top:8px;height:44px;padding:0 22px;font-size:15px}
 }
+
+/* ============================================================
+   可読性と質感の再設計（2026-12-09）
+   参考：TOYOTA / LEXUS / Apple / SONY / 無印良品
+   方針：
+   - 本文は17px（スマホ16px）。部品内の文字も原則15.5px以上、
+     補助文字は14pxを下限にする（従来は12〜15pxが大半で小さかった）
+   - 地は白に寄せ、文字は濃く。朱色は差し色だけに絞る
+   - 角丸は浅く（ボタンも丸薬型をやめて6px）、影と浮き上がりは控えめに
+   - 余白を広げ、罫線は髪の毛ほどの細さで静かに区切る
+   - 押せるものは44px以上、フォーカスは目に見える形に
+   ============================================================ */
+
+/* ---------- 土台：色と文字 ---------- */
+:root{
+  --cream:#FDFCFA;
+  --sand:#F5F2EC;
+  --line:#E4DDD2;
+  --ink:#211C19;
+  --body:#3B352F;
+  --gray:#655C53;
+  --max:1240px;
+  --gut:clamp(24px,5vw,64px);
+  --lh-body:1.9;
+}
+body{font-size:17px;line-height:1.9;letter-spacing:.01em}
+::selection{background:#F6DCD2}
+:focus-visible{outline:2px solid var(--aka);outline-offset:3px}
+
+/* ---------- 見出し ---------- */
+h2,.h3s h2{font-size:clamp(30px,3.4vw,46px);line-height:1.35}
+.h2{font-size:clamp(32px,3.8vw,52px);line-height:1.32}
+h3{font-size:20px;line-height:1.5}
+.h3s{margin:clamp(72px,8vw,112px) 0 clamp(28px,3.4vw,40px)}
+.h3s p{font-size:16.5px;line-height:1.95;color:var(--body);margin-top:16px;max-width:44em}
+.lbl{font-size:12.5px;letter-spacing:.22em;margin-bottom:20px}
+.sec-label{font-size:12.5px}
+.sub{font-size:16.5px;line-height:1.95}
+
+/* ---------- ヘッダー ---------- */
+.hdr .wrap{height:80px}
+.hdr.solid{background:rgba(253,252,250,.92);box-shadow:none;border-bottom:1px solid var(--line)}
+.hdr.solid .wrap{height:68px}
+.hdr .logo img{height:28px}
+.hdr .logo small{font-size:11.5px}
+.hdr nav{gap:clamp(18px,2.2vw,34px)}
+.hdr nav a{font-size:14.5px;padding:10px 0}
+.hdr nav a.lang{font-size:12.5px}
+.hdr nav a.cta{height:46px;padding:0 24px;border-radius:6px;font-size:14px;letter-spacing:.02em}
+@media(max-width:1060px){
+  .hdr nav a{padding:12px 0}
+  .hdr nav a.cta{border-radius:6px}
+}
+
+/* ---------- 目次バー ---------- */
+.toc{top:68px;background:rgba(253,252,250,.94)}
+.toc a{font-size:14px;padding:12px 18px;border-radius:6px;background:transparent}
+
+/* ---------- 下層ヒーロー・ページ題 ---------- */
+.phero h1{font-size:clamp(34px,5vw,64px);line-height:1.22}
+.phero h1+p,.phero p{font-size:clamp(16px,1.3vw,18px);line-height:2}
+.phero .eyebrow{font-size:12.5px;letter-spacing:.14em}
+.ptitle h1{font-size:clamp(32px,4vw,52px);line-height:1.32}
+.ptitle p{font-size:16px;line-height:2;max-width:44em}
+
+/* ---------- セクションの余白 ---------- */
+section{padding:clamp(96px,11vw,152px) 0}
+@media(max-width:768px){section{padding:80px 0}}
+
+/* ---------- ボタン・リンク ---------- */
+.btn{min-height:58px;padding:0 34px;border-radius:6px;font-size:16px;letter-spacing:.02em}
+.btn:hover{transform:none}
+.btn.sm{min-height:48px;padding:0 24px;font-size:14.5px}
+.link{font-size:15px;padding:6px 0}
+@media(max-width:560px){
+  .btns .btn,.phero .btns .btn{width:100%}
+}
+
+/* ---------- カード・並び ---------- */
+.card,.box{padding:clamp(26px,2.8vw,36px)}
+.card h3,.box h3{font-size:19px;margin-bottom:10px}
+.card p,.box p,.box li{font-size:15.5px;line-height:1.95}
+a.card:hover,.pcard:hover{transform:none;box-shadow:0 18px 36px -24px rgba(42,35,32,.28);border-color:rgba(42,35,32,.22)}
+.pcard h3{font-size:20px}
+.pcard .num{font-size:12.5px}
+.grid{gap:clamp(24px,3vw,40px)}
+.floors,.merits,.persona{gap:clamp(24px,3vw,40px)}
+.steps{gap:clamp(24px,3vw,40px)}
+.step{padding:26px 0 0}
+.step b{font-size:18px;margin:12px 0 10px}
+.step p{font-size:15.5px;line-height:1.95}
+.step small{font-size:13.5px;line-height:1.8}
+.persona b,.team b{font-size:18px}
+.floor h3,.strengths b{font-size:20px}
+.merit b{font-size:18px}
+.persona p,.merit p,.floor p,.team div,.strengths ul{font-size:15.5px;line-height:1.95}
+.worry b{font-size:17px}
+.worry small{font-size:14.5px;line-height:1.9}
+.made-grid{gap:clamp(24px,3vw,40px)}
+.made-grid b{font-size:18px}
+.made-grid span{font-size:15.5px;line-height:1.95}
+div.band:not(.ln-notice){font-size:15px;line-height:1.95;padding-left:24px;margin-top:32px}
+.floor .pay,.merit .opt{font-size:11.5px;padding:3px 8px}
+
+/* ---------- 数字 ---------- */
+.showcase .mini b,.ig-nums b,.kpi b{font-size:34px}
+.showcase .mini span,.ig-nums span,.kpi span{font-size:12.5px;line-height:1.7}
+.proof b{font-size:34px}
+.proof span{font-size:13.5px}
+.showcase p,.showcase ul{font-size:16px;line-height:1.95}
+.audcard .who{font-size:13.5px}
+.audcard b{font-size:21px}
+.audcard p{font-size:16px;line-height:1.95}
+.audcard .go{font-size:15px;padding:6px 0}
+
+/* ---------- 表 ---------- */
+table{font-size:15px;line-height:1.85}
+th,td{padding:18px 20px 18px 0}
+thead th{font-size:13.5px;padding-bottom:14px}
+tbody th{font-size:14px;color:var(--ink)}
+.cmp thead th,.cmp tbody th{font-size:14px}
+@media(max-width:560px){
+  .cmp tbody th{padding:14px 16px 6px}
+  .cmp td{padding:10px 16px 16px}
+}
+
+/* ---------- 料金 ---------- */
+.plan-h{font-size:16px;margin:32px 0 16px}
+.price h3{font-size:17px}
+.price .for{font-size:13.5px}
+.price .amt{font-size:34px}
+.price .amt small{font-size:13.5px}
+.price .taxin{font-size:12.5px}
+.price ul{font-size:15px;line-height:1.95}
+.price .badge{border-radius:2px;font-size:12px;padding:3px 9px}
+
+/* ---------- よくある質問 ---------- */
+details.faq summary{font-size:16.5px;padding:20px 0;line-height:1.7}
+details.faq p{font-size:15.5px;line-height:1.95;padding:0 0 20px 24px;max-width:48em}
+
+/* ---------- フォーム ---------- */
+.cform label{font-size:14.5px;margin-bottom:10px}
+.cform input[type=text],.cform input[type=email],.cform input[type=tel],
+.cform select,.cform textarea{
+  min-height:56px;font-size:16px;padding:14px 16px;border-radius:6px}
+.cform textarea{min-height:168px;line-height:1.8}
+.cform input::placeholder,.cform textarea::placeholder{color:#8A7F73}
+.cform button{border-radius:6px;min-height:58px;font-size:16px;letter-spacing:.02em}
+
+/* ---------- CTA帯 ---------- */
+.cta-inline{padding:clamp(40px,5vw,64px);margin-top:clamp(56px,7vw,88px)}
+.cta-inline::after{color:rgba(255,255,255,.06)}
+.cta-inline h3{font-size:clamp(24px,2.8vw,36px);line-height:1.4}
+.cta-inline p{font-size:16px;line-height:2}
+
+/* ---------- フッター ---------- */
+.ft{padding:clamp(72px,8vw,96px) 0 40px}
+.ft .brand p{font-size:14px;line-height:2}
+.ft h2{font-size:11.5px}
+.ft ul{gap:4px}
+.ft ul a{font-size:14.5px;display:inline-block;padding:6px 0}
+.ft .bot{font-size:12.5px}
+.ft .src{font-size:11.5px;line-height:1.9}
+
+/* ---------- スマホ ---------- */
+@media(max-width:768px){
+  body{font-size:16px}
+  .h3s p{font-size:16px}
+  .card p,.box p,.box li,.step p,.persona p,.merit p,.floor p,
+  .team div,.strengths ul,.made-grid span{font-size:15px}
+  .phero{padding:148px 0 64px}
+  .ptitle{padding:136px 0 60px}
+}
